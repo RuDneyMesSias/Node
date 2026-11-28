@@ -90,6 +90,18 @@ curl -i http://localhost:3000
 docker rm -f test-node10
 ```
 
+### 1. Instalar uma nova dependência em desenvolvimento
+
+Na pasta raiz do projeto, execute o comando abaixo substituindo `<nome-do-pacote>` pela biblioteca desejada (exemplo: `ejs`, `mysql2`):
+
+```bash
+docker compose exec app npm install <nome-do-pacote> --no-audit --no-fund
+docker compose restart app
+docker compose logs --tail 20 app
+
+### Atualizar a imagem para o Docker Hub após novas dependências
+docker build -t rudneymessias/app-node10:v20.11.28 .
+
 ### Passo 4 — Enviar a imagem (`push`) para o Docker Hub
 Com o teste aprovado (`HTTP/1.1 200 OK`), publique a imagem no repositório remoto:
 
@@ -103,3 +115,10 @@ Após concluir o `push`, caso queira voltar a editar o código com `nodemon`:
 ```bash
 docker compose up -d --force-recreate
 ```
+
+cat <<'EOF' >> README.md
+
+## Gerenciamento de Dependências (NPM no Contêiner)
+
+Como a pasta `/app/node_modules` dentro do contêiner é isolada no volume nomeado `node10_modules` (e o código local é montado via `.:/app`), **toda nova biblioteca do projeto deve ser instalada executando o `npm install` dentro do contêiner**.
+
