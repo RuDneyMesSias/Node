@@ -25,7 +25,6 @@ Na raiz da pasta do projeto, execute:
 docker rm -f node10 2>/dev/null || true
 docker compose up -d
 ```
-
 *(Caso tenha modificado o `docker-compose.yml`, force a recriação com `docker compose up -d --force-recreate`).*
 
 ### Passo 2 — Verificar o status do contêiner
@@ -41,7 +40,6 @@ Verifique se o `npm install` concluiu e se o `nodemon` iniciou o servidor sem er
 ```bash
 docker compose logs -f app
 ```
-
 *(Pressione `Ctrl + C` para sair da visualização de logs sem parar o contêiner).*
 
 ### Passo 4 — Testar a resposta HTTP na porta 3000
@@ -50,7 +48,6 @@ Faça uma requisição para validar se o servidor Express está respondendo:
 ```bash
 curl -i http://localhost:3000
 ```
-
 ### Passo 5 — Operações de manutenção no dia a dia
 
 ```bash
@@ -73,14 +70,12 @@ Inicie sessão com sua conta Docker Hub no terminal:
 ```bash
 docker login
 ```
-
 ### Passo 2 — Construir a imagem a partir do Dockerfile
 Gere a imagem definindo a tag da versão desejada (exemplo: `v20.11.28`):
 
 ```bash
 docker build -t rudneymessias/app-node10:v20.11.28 .
 ```
-
 ### Passo 3 — Testar a imagem localmente antes de publicar
 Suba um contêiner temporário para validar a imagem isolada e remova-o após o teste:
 
